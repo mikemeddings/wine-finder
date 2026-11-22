@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-08",
+ "updated": "2026-11-22",
  "ratings": {
   "bcl-220979": {
    "name": "Cabernet Sauvignon - Haras De Pirque Hussonet Reserva",
@@ -6979,6 +6979,25 @@
     "grapes": "Chardonnay",
     "drinkFrom": 2014,
     "drinkTo": 2020,
+    "from": "Mike"
+   }
+  },
+  "cellar-c2-234": {
+   "name": "Domaine de La Pigeade Muscat de Beaumes-de-Venise 2019",
+   "claude": {
+    "points": 89,
+    "vintage": 2019,
+    "note": "Guide Hachette 2021 1 star",
+    "date": "2026-11-22",
+    "quick": true,
+    "body": "medium",
+    "sweet": "sweet",
+    "fruity": true,
+    "finish": "medium",
+    "pair": "creme brulee fruit tart foie gras blue cheese",
+    "grapes": "Muscat Blanc a Petits Grains",
+    "drinkFrom": 2020,
+    "drinkTo": 2027,
     "from": "Mike"
    }
   }
