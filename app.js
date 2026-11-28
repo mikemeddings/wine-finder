@@ -138,6 +138,10 @@ function vivinoUrl(w) {
 // Search links only — nothing is fetched from these sites. {q} is replaced by the
 // search words. Each link was tested on 2026-10-23 (see Design/CLAUDE.md §11).
 const STORE_GROUPS = [
+  // BC's government stores: the product page shows the price, any sale and "Where to Buy" (stock by store)
+  { place: "BC Liquor", note: "BC's government stores: price, sales, and which stores have it.", stores: [
+    { name: "BC Liquor - LDB", url: "https://www.bcliquorstores.com/product-catalogue?search={q}" },
+  ] },
   // Vessel's terms forbid crawling or scraping, so it's a search link only (not in "Sold by").
   { place: "Victoria", note: "Vessel Liquor, 1609 Fort St.", stores: [
     { name: "Vessel Liquor", url: "https://vesselliquor.com/search?q={q}" },
@@ -166,6 +170,8 @@ const STORE_GROUPS = [
 
 const storeUrl = (url, q) => url.replace("{q}", encodeURIComponent(q.trim()));
 const BC_SEARCH = "https://www.bcliquorstores.com/product-catalogue?search={q}";
+// A BC Liquor wine's own page, by its product number (checked 2026-11-28: price, sale, Where to Buy).
+const bclPage = (w) => (w.source === "BC Liquor" && w.sku ? `https://www.bcliquorstores.com/product/${encodeURIComponent(w.sku)}` : null);
 
 // Store searches work best with a few words: the producer, without the vintage.
 function storeSearchWords(w) {
@@ -1729,7 +1735,8 @@ function wineCard(w) {
   const lcbo = w.source === "LCBO" ? lcboDetailHtml(w) : w.source === "Lucullus" ? lucullusDetailHtml(w)
     : w.source === "Weinshop365" ? weinshop365DetailHtml(w) : "";
   const scores = w.retailer_scores ? `<p class="wine-detail"><span class="badge badge-score">★ ${esc(w.retailer_scores)}</span></p>` : "";
-  const retailer = w.url ? `<a class="btn ext" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(sourceLabel(w.source))} page</a>` : "";
+  const shopPage = w.url || bclPage(w);
+  const retailer = shopPage ? `<a class="btn ext btn-shoppage" href="${esc(shopPage)}" target="_blank" rel="noopener">${esc(sourceLabel(w.source))} page</a>` : "";
   return `<article class="wine wine-${esc(w.type)}${on ? " on-list" : ""}">
     <h3 class="wine-name">${esc(w.name)}</h3>
     <div class="wine-price">${priceHtml(w)}</div>
@@ -3826,8 +3833,8 @@ function soldAtHtml(w) {
     if (!cur || same(s) > same(cur) || (same(s) === same(cur) && s.price < cur.price)) best.set(s.source, s);
   }
   if (!best.size) return "";
-  // BC's catalogue has no product pages, so its price opens a BC search for that exact listing.
-  const linkOf = (s) => s.url || (s.source === "BC Liquor" ? storeUrl(BC_SEARCH, s.name.replace(/ - /g, " ")) : null);
+  // A BC price opens that wine's BC Liquor page (by product number), or a BC search if it has none.
+  const linkOf = (s) => s.url || bclPage(s) || (s.source === "BC Liquor" ? storeUrl(BC_SEARCH, s.name.replace(/ - /g, " ")) : null);
   const sold = [...best.values()].map((s) => {
     const url = linkOf(s);
     return (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">` : "<span>") +
