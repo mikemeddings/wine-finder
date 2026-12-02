@@ -28,17 +28,17 @@
     },
     "Lucullus": {
       "status": "ok",
-      "count": 3701,
-      "edition": "2026-10-14",
+      "count": 3662,
+      "edition": "2026-11-27",
       "currency": "CHF",
       "fx": {
-        "CAD_per_CHF": 1.6947,
-        "date": "2026-10-30",
+        "CAD_per_CHF": 1.686,
+        "date": "2026-12-01",
         "source": "Bank of Canada"
       },
       "note": "Lucullus's full price list; prices in CHF excluding VAT, with approximate CAD",
       "data_file": "wines-lucullus.json",
-      "refreshed": "2026-11-01"
+      "refreshed": "2026-12-02"
     },
     "Weinshop365": {
       "status": "ok",
